@@ -1,0 +1,94 @@
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const users = JSON.parse(localStorage.getItem("users") || "[]");
+let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+
+if (!currentUser) window.location = "index.html";
+
+const feed = document.querySelector("#feedContainer");
+
+function renderFeed() {
+  feed.innerHTML = "";
+
+  posts.slice().reverse().forEach(post => {
+    const author = users.find(u => u.id === post.authorId);
+    const isLiked = post.likes.includes(currentUser.id);
+
+    const postEl = document.createElement("div");
+    postEl.className = "post";
+    postEl.innerHTML = `
+      <div class="post-header">
+        <img src="${author.avatar || "https://via.placeholder.com/40"}">
+        <span>@${author.username}</span>
+      </div>
+      <div class="post-media">
+        ${post.mediaType === "video"
+          ? `<video src="${post.media}" controls></video>`
+          : `<img src="${post.media}" alt="">`}
+      </div>
+      <div class="post-actions">
+        <span class="like-btn">${isLiked ? "❤️" : "🤍"}</span>
+        <span class="comment-btn">💬</span>
+        <span class="share-btn">📤</span>
+      </div>
+      <div class="post-caption"><b>@${author.username}</b> ${post.caption}</div>
+      <div class="comments">
+        ${(post.comments || []).map(c => `<p><b>@${c.user}</b> ${c.text}</p>`).join("")}
+      </div>
+      <div class="comment-input">
+        <input type="text" placeholder="Adicione um comentário...">
+        <button>Publicar</button>
+      </div>
+    `;
+
+    // like
+    postEl.querySelector(".like-btn").onclick = () => {
+      if (isLiked) {
+        post.likes = post.likes.filter(id => id !== currentUser.id);
+      } else {
+        post.likes.push(currentUser.id);
+      }
+      save();
+    };
+
+    // comment
+    const commentInput = postEl.querySelector(".comment-input input");
+    const commentBtn = postEl.querySelector(".comment-input button");
+
+    commentBtn.onclick = () => {
+      const text = commentInput.value.trim();
+      if (!text) return;
+      post.comments = post.comments || [];
+      post.comments.push({ user: currentUser.username, text });
+      commentInput.value = "";
+      save();
+    };
+
+    // share
+    postEl.querySelector(".share-btn").onclick = async () => {
+      try {
+        await navigator.share({
+          title: "InstaClone",
+          text: "Veja este post!",
+          url: window.location.href,
+        });
+      } catch (err) {
+        alert("Link copiado!");
+        navigator.clipboard.writeText(window.location.href);
+      }
+    };
+
+    feed.appendChild(postEl);
+  });
+}
+
+function save() {
+  localStorage.setItem("posts", JSON.stringify(posts));
+  renderFeed();
+}
+
+renderFeed();
+
+document.querySelector("#logoutBtn").onclick = () => {
+  localStorage.removeItem("currentUser");
+  window.location = "index.html";
+};

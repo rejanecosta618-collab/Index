@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InstaClone Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-box">
+      <h1 class="logo">InstaClone</h1>
+
+      <!-- Login -->
+      <form id="login-form" class="form">
+        <input type="text" id="login-user" placeholder="Usuário ou email" required>
+        <input type="password" id="login-pass" placeholder="Senha" required>
+        <button type="submit">Entrar</button>
+        <p class="link">Não tem conta? <a href="#" id="go-signup">Cadastre-se</a></p>
+      </form>
+
+      <!-- Cadastro -->
+      <form id="signup-form" class="form hidden">
+        <input type="text" id="signup-user" placeholder="Usuário" required>
+        <input type="email" id="signup-email" placeholder="Email" required>
+        <input type="password" id="signup-pass" placeholder="Senha" required>
+        <input type="file" id="signup-avatar" accept="image/*">
+        <button type="submit">Criar conta</button>
+        <p class="link">Já tem conta? <a href="#" id="go-login">Entrar</a></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

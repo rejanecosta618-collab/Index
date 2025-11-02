@@ -1,0 +1,85 @@
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+let stories = JSON.parse(localStorage.getItem("stories") || "[]");
+let reels = JSON.parse(localStorage.getItem("reels") || "[]");
+
+if (!currentUser) window.location = "index.html";
+
+const addStoryBtn = document.querySelector("#addStoryBtn");
+const storyFile = document.querySelector("#storyFile");
+const reelsContainer = document.querySelector("#reelsContainer");
+const reelFile = document.querySelector("#reelFile");
+const postReelBtn = document.querySelector("#postReelBtn");
+const reelCaption = document.querySelector("#reelCaption");
+
+document.querySelector("#logoutBtn").onclick = () => {
+  localStorage.removeItem("currentUser");
+  window.location = "index.html";
+};
+
+// =================== STORIES ===================
+addStoryBtn.onclick = async () => {
+  const file = storyFile.files[0];
+  if (!file) return alert("Selecione uma imagem ou vídeo!");
+
+  const mediaType = file.type.startsWith("video") ? "video" : "image";
+  const media = await toBase64(file);
+
+  const newStory = {
+    id: Date.now(),
+    userId: currentUser.id,
+    media,
+    mediaType,
+    createdAt: Date.now()
+  };
+
+  stories = stories.filter(s => s.userId !== currentUser.id);
+  stories.push(newStory);
+  localStorage.setItem("stories", JSON.stringify(stories));
+  alert("Story publicado!");
+  storyFile.value = "";
+};
+
+// =================== REELS ===================
+postReelBtn.onclick = async () => {
+  const file = reelFile.files[0];
+  if (!file) return alert("Escolha um vídeo!");
+  const caption = reelCaption.value.trim();
+
+  const dataUrl = await toBase64(file);
+  const newReel = {
+    id: Date.now(),
+    userId: currentUser.id,
+    media: dataUrl,
+    caption,
+    createdAt: Date.now(),
+  };
+  reels.push(newReel);
+  localStorage.setItem("reels", JSON.stringify(reels));
+  renderReels();
+  reelFile.value = "";
+  reelCaption.value = "";
+};
+
+function renderReels() {
+  reelsContainer.innerHTML = "";
+  reels.slice().reverse().forEach(r => {
+    const reel = document.createElement("div");
+    reel.className = "reel";
+    reel.innerHTML = `
+      <video src="${r.media}" autoplay loop muted></video>
+      <div class="caption">${r.caption || ""}</div>
+    `;
+    reelsContainer.appendChild(reel);
+  });
+}
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+renderReels();

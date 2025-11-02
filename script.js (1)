@@ -1,0 +1,82 @@
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const users = JSON.parse(localStorage.getItem("users") || "[]");
+let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+
+const usernameDisplay = document.querySelector("#usernameDisplay");
+const userName = document.querySelector("#userName");
+const avatar = document.querySelector("#userAvatar");
+const bio = document.querySelector("#userBio");
+const postGrid = document.querySelector("#postGrid");
+const postCount = document.querySelector("#postCount");
+
+if (!currentUser) {
+  window.location = "index.html";
+}
+
+function loadProfile() {
+  usernameDisplay.textContent = currentUser.username;
+  userName.textContent = `@${currentUser.username}`;
+  avatar.src = currentUser.avatar || "https://via.placeholder.com/90";
+  bio.textContent = currentUser.bio || "Alguma biografia...";
+  renderPosts();
+}
+loadProfile();
+
+function renderPosts() {
+  const userPosts = posts.filter(p => p.authorId === currentUser.id);
+  postGrid.innerHTML = "";
+  userPosts.forEach(p => {
+    const mediaEl = document.createElement(p.mediaType === "video" ? "video" : "img");
+    mediaEl.src = p.media;
+    if (p.mediaType === "video") mediaEl.controls = true;
+    postGrid.appendChild(mediaEl);
+  });
+  postCount.textContent = userPosts.length;
+}
+
+document.querySelector("#btnLogout").onclick = () => {
+  localStorage.removeItem("currentUser");
+  window.location = "index.html";
+};
+
+const modal = document.querySelector("#modalPost");
+const btnNewPost = document.querySelector("#btnNewPost");
+const closeModal = document.querySelector("#closeModal");
+const savePost = document.querySelector("#savePost");
+
+btnNewPost.onclick = () => modal.classList.remove("hidden");
+closeModal.onclick = () => modal.classList.add("hidden");
+
+savePost.onclick = async () => {
+  const file = document.querySelector("#postFile").files[0];
+  const caption = document.querySelector("#postCaption").value;
+  if (!file) return alert("Escolha uma imagem ou vídeo!");
+
+  const dataUrl = await toBase64(file);
+  const mediaType = file.type.startsWith("video") ? "video" : "image";
+
+  const newPost = {
+    id: Date.now(),
+    authorId: currentUser.id,
+    media: dataUrl,
+    mediaType,
+    caption,
+    likes: [],
+  };
+
+  posts.push(newPost);
+  localStorage.setItem("posts", JSON.stringify(posts));
+  renderPosts();
+  modal.classList.add("hidden");
+  document.querySelector("#postCaption").value = "";
+  document.querySelector("#postFile").value = "";
+};
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}

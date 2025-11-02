@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stories & Reels • InstaClone</title>
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body>
+  <header class="topbar">
+    <button onclick="window.location='feed.html'">⬅</button>
+    <h2>Stories & Reels</h2>
+    <button id="logoutBtn">⎋</button>
+  </header>
+
+  <section class="story-upload">
+    <h3>Postar Story</h3>
+    <input type="file" id="storyFile" accept="image/*,video/*">
+    <button id="addStoryBtn">Publicar Story</button>
+  </section>
+
+  <section class="reels-section">
+    <h3>Reels</h3>
+    <div id="reelsContainer" class="reels"></div>
+
+    <div class="reel-upload">
+      <input type="file" id="reelFile" accept="video/*">
+      <textarea id="reelCaption" placeholder="Legenda do reel..."></textarea>
+      <button id="postReelBtn">Postar Reel</button>
+    </div>
+  </section>
+
+  <script src="stories.js"></script>
+</body>
+</html>

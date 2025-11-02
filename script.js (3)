@@ -1,0 +1,89 @@
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const users = JSON.parse(localStorage.getItem("users") || "[]");
+const chats = JSON.parse(localStorage.getItem("chats") || "[]");
+const stories = JSON.parse(localStorage.getItem("stories") || "[]");
+
+if (!currentUser) window.location = "index.html";
+
+document.querySelector("#username").textContent = currentUser.username;
+const messagesContainer = document.querySelector("#messagesContainer");
+const messageInput = document.querySelector("#messageInput");
+const sendBtn = document.querySelector("#sendMessageBtn");
+const storiesBar = document.querySelector("#storiesBar");
+
+// ========== STORIES ==========
+function renderStories() {
+  storiesBar.innerHTML = "";
+  users.forEach(u => {
+    const div = document.createElement("div");
+    div.className = "story";
+    div.innerHTML = `
+      <img src="${u.avatar || "https://via.placeholder.com/60"}">
+      <span>${u.username}</span>
+    `;
+    div.onclick = () => openStory(u.id);
+    storiesBar.appendChild(div);
+  });
+}
+
+function openStory(uid) {
+  const story = stories.find(s => s.userId === uid);
+  if (!story) return alert("Nenhum story postado por este usuário.");
+  const view = document.createElement("div");
+  view.style = `
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:#000;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;color:#fff;z-index:9999;
+  `;
+  view.innerHTML = `
+    ${story.mediaType === "video"
+      ? `<video src="${story.media}" controls autoplay></video>`
+      : `<img src="${story.media}" style="max-width:100%;max-height:80%">`}
+    <button style="margin-top:10px;background:#0095f6;border:none;padding:10px;border-radius:8px;">Fechar</button>
+  `;
+  view.querySelector("button").onclick = () => view.remove();
+  document.body.appendChild(view);
+}
+
+// ========== MENSAGENS ==========
+let activeChat = chats.find(c =>
+  c.participants.includes(currentUser.id)
+) || { participants: [currentUser.id], messages: [] };
+
+function renderMessages() {
+  messagesContainer.innerHTML = "";
+  activeChat.messages.forEach(msg => {
+    const div = document.createElement("div");
+    div.className = `message ${msg.sender === currentUser.id ? "sent" : "received"}`;
+    div.textContent = msg.text;
+    messagesContainer.appendChild(div);
+  });
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+sendBtn.onclick = () => {
+  const text = messageInput.value.trim();
+  if (!text) return;
+
+  activeChat.messages.push({ sender: currentUser.id, text });
+  saveChats();
+  messageInput.value = "";
+  renderMessages();
+};
+
+function saveChats() {
+  const idx = chats.findIndex(c =>
+    JSON.stringify(c.participants.sort()) === JSON.stringify(activeChat.participants.sort())
+  );
+  if (idx >= 0) chats[idx] = activeChat;
+  else chats.push(activeChat);
+  localStorage.setItem("chats", JSON.stringify(chats));
+}
+
+document.querySelector("#logoutBtn").onclick = () => {
+  localStorage.removeItem("currentUser");
+  window.location = "index.html";
+};
+
+renderStories();
+renderMessages();

@@ -1,0 +1,122 @@
+:root {
+  --bg: #000;
+  --card: #111;
+  --text: #fff;
+  --accent: #0095f6;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.icons a, .icons button {
+  background: none;
+  border: none;
+  color: var(--text);
+  margin-left: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 50px;
+}
+
+.post {
+  background: var(--card);
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.post-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.post-media img, .post-media video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  font-size: 20px;
+}
+
+.post-actions span {
+  cursor: pointer;
+}
+
+.post-caption {
+  padding: 0 10px 10px;
+  font-size: 14px;
+}
+
+.comments {
+  padding: 0 10px 10px;
+  border-top: 1px solid #222;
+}
+
+.comments p {
+  font-size: 13px;
+  margin: 3px 0;
+}
+
+.comment-input {
+  display: flex;
+  border-top: 1px solid #222;
+  padding: 10px;
+}
+
+.comment-input input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+.comment-input button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+}

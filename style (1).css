@@ -1,0 +1,138 @@
+:root {
+  --bg: #000;
+  --text: #fff;
+  --accent: #0095f6;
+  --card: #111;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #111;
+  position: sticky;
+  top: 0;
+}
+
+.icons button {
+  background: none;
+  color: var(--text);
+  border: none;
+  font-size: 20px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #222;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  margin-right: 15px;
+}
+
+.info h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.info p {
+  margin: 5px 0;
+  color: #ccc;
+}
+
+.stats {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.buttons button {
+  background: #222;
+  border: 1px solid #333;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.stories {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.story {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.story.add {
+  font-size: 24px;
+  border-style: dashed;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.grid img, .grid video {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.hidden {
+  display: none;
+}

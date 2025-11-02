@@ -1,0 +1,114 @@
+:root {
+  --bg: #000;
+  --card: #111;
+  --text: #fff;
+  --accent: #0095f6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 10px 15px;
+  border-bottom: 1px solid #222;
+}
+
+.topbar button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.story-upload {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #222;
+}
+
+.story-upload input, .story-upload button {
+  display: block;
+  margin: 10px auto;
+}
+
+.story-upload button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 15px;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reels-section {
+  padding: 10px;
+}
+
+.reels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.reel {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+}
+
+.reel video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.reel .caption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.reel-upload {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.reel-upload input, .reel-upload textarea {
+  display: block;
+  margin: 10px auto;
+  width: 90%;
+  max-width: 400px;
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.reel-upload button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}

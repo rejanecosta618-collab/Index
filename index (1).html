@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meu Perfil • InstaClone</title>
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="user-name" id="userName">@usuário</div>
+    <div class="icons">
+      <button id="btnNewPost">＋</button>
+      <button id="btnLogout">⎋</button>
+    </div>
+  </header>
+
+  <main class="profile">
+    <section class="profile-header">
+      <img id="userAvatar" class="avatar" src="" alt="Avatar">
+      <div class="info">
+        <h2 id="usernameDisplay"></h2>
+        <p id="userBio"></p>
+        <div class="stats">
+          <span id="postCount">0</span> posts •
+          <span id="followersCount">0</span> seguidores •
+          <span id="followingCount">0</span> seguindo
+        </div>
+        <div class="buttons">
+          <button id="editProfileBtn">Editar perfil</button>
+          <button id="shareProfileBtn">Compartilhar perfil</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story add" id="addStory">+</div>
+      <div id="storiesList"></div>
+    </section>
+
+    <section class="grid" id="postGrid"></section>
+  </main>
+
+  <!-- Modal Novo Post -->
+  <div class="modal hidden" id="modalPost">
+    <div class="modal-content">
+      <h3>Novo Post</h3>
+      <input type="file" id="postFile" accept="image/*,video/*">
+      <textarea id="postCaption" placeholder="Escreva uma legenda..."></textarea>
+      <button id="savePost">Publicar</button>
+      <button id="closeModal">Fechar</button>
+    </div>
+  </div>
+
+  <script src="perfil.js"></script>
+</body>
+</html>

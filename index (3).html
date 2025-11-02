@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mensagens • InstaClone</title>
+  <link rel="stylesheet" href="mensagens.css">
+</head>
+<body>
+  <header class="topbar">
+    <button onclick="window.location='feed.html'">⬅</button>
+    <h2 id="username"></h2>
+    <button id="logoutBtn">⎋</button>
+  </header>
+
+  <section class="stories" id="storiesBar"></section>
+
+  <main class="messages" id="messagesContainer"></main>
+
+  <footer class="new-message">
+    <input type="text" id="messageInput" placeholder="Enviar mensagem..." />
+    <button id="sendMessageBtn">➤</button>
+  </footer>
+
+  <script src="mensagens.js"></script>
+</body>
+</html>

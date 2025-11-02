@@ -1,0 +1,83 @@
+:root {
+  --bg: #000;
+  --card: #121212;
+  --text: #fff;
+  --accent: #0095f6;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.auth-box {
+  background: var(--card);
+  padding: 40px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255,255,255,0.05);
+}
+
+.logo {
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: bold;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1877f2;
+}
+
+.link {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hidden {
+  display: none;
+}
